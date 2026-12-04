@@ -1,0 +1,13 @@
+# Frontend Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build Output
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+*.log
+npm-debug.log*
