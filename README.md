@@ -7,31 +7,68 @@
 ## Key Features
 
 1. **Teacher Authentication & Private Workspaces**
-   - JWT-based authentication with bcrypt password hashing (`POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/me`).
+   - JWT-based authentication with bcrypt password hashing.
    - Every teacher accesses only their own private classes, students, materials, and feedback records.
+
 2. **Educator Dashboard**
-   - Real-time metrics from the database (Lesson Plans, Worksheets, Assessments, Students, Classes, Differentiated Packs, Feedback).
-   - 7-day Weekly Activity Overview chart, Recent Saved Materials, Quick Actions, and Recent Activities timeline.
+   - Real-time metrics from the database.
+   - Weekly Activity Overview, Recent Saved Materials, Quick Actions, and Recent Activities timeline.
+
 3. **AI Lesson Planner**
-   - Generates structured lesson plans (title, objectives, introduction, teaching explanation, step-by-step activities, required materials, classroom activities, assessment questions, homework, expected outcomes).
-   - Fully editable, regeneratable, saveable to DB, and exportable as formatted PDF.
+   - Generates structured lesson plans with objectives, introduction, teaching explanation, activities, materials, assessment questions, homework, and expected outcomes.
+   - Editable, regeneratable, saveable, and exportable as PDF.
+
 4. **Worksheet Generator**
-   - Supports Multiple Choice, Fill-in-the-Blanks, True/False, Short Answer, and Long Answer questions with answer keys and explanations.
-   - Toggleable Teacher Answer Key, inline editing, DB persistence, and PDF export.
+   - Supports Multiple Choice, Fill-in-the-Blanks, True/False, Short Answer, and Long Answer questions.
+   - Includes answer keys, explanations, editing, saving, and PDF export.
+
 5. **Assessment & Quiz Generator**
-   - Configure custom question types, counts, and marks per question with live total marks calculation, grading rubrics, and printable PDF exam papers.
+   - Configure question types, counts, and marks per question.
+   - Includes live total marks calculation, grading rubrics, and printable PDF exam papers.
+
 6. **3-Tier Differentiated Learning Studio**
-   - Generates **Beginner**, **Intermediate**, and **Advanced** tracks for the same topic simultaneously.
-   - Side-by-side comparison or focused tab editing, DB saving, and full or per-tier PDF export.
+   - Generates Beginner, Intermediate, and Advanced learning tracks for the same topic.
+   - Supports editing, database saving, and PDF export.
+
 7. **Student & Classroom Management**
-   - Create/manage classes, add/edit/delete students, track learning levels, performance scores, attendance, and launch personalized feedback directly.
+   - Create and manage classes.
+   - Add, edit, and delete students.
+   - Track learning levels, performance scores, and attendance.
+
 8. **AI Personalized Feedback Generator**
-   - Generates constructive, encouraging, actionable feedback tailored to student strengths and growth areas, editable before saving and exportable to PDF.
+   - Generates constructive and actionable feedback based on student strengths and growth areas.
+   - Feedback can be edited, saved, and exported as PDF.
+
 9. **Saved Materials Library**
-   - Unified searchable and filterable library (by type, subject, or keyword) with direct Edit, PDF Download, and Delete actions.
-10. **Transparent Gemini AI + Demo Fallback Mode**
-    - Integrates Google Gemini API via the backend (`GEMINI_API_KEY` stored only in backend `.env`).
-    - When `GEMINI_API_KEY` is not set or the API is unavailable, falls back gracefully to Demo Mode with clearly labeled sample content—never pretending demo content is live AI.
+   - Search and filter saved materials by type, subject, or keyword.
+   - Edit, download as PDF, and delete saved materials.
+
+10. **Gemini AI + Demo Fallback Mode**
+    - Integrates Google Gemini API through the backend.
+    - API keys are stored only in the backend environment.
+    - When Gemini is unavailable, the application uses clearly labeled demo content.
+
+---
+
+## Technology Stack
+
+**Frontend**
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide Icons
+
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+- JWT Authentication
+- Password Hashing
+- Google Gemini API
 
 ---
 
@@ -41,25 +78,25 @@
 teachmate-ai/
 ├── backend/
 │   ├── app/
-│   │   ├── core/          # Settings & JWT/bcrypt security utilities
-│   │   ├── database/      # SQLAlchemy engine/session & DB initializer/seeder
-│   │   ├── models/        # ORM models (Users, Teachers, Classes, Students, etc.)
-│   │   ├── routers/       # FastAPI REST endpoints
-│   │   ├── schemas/       # Pydantic v2 validation schemas
-│   │   ├── services/      # Gemini AI integration + Demo fallback + Activity logging
-│   │   └── main.py        # FastAPI application entrypoint
-│   ├── tests/             # Pytest API integration tests
+│   │   ├── core/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── routers/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── main.py
+│   ├── tests/
 │   ├── .env.example
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── components/    # Reusable UI components (modals, badges, empty states)
-│   │   ├── context/       # AuthContext & ToastContext
-│   │   ├── layouts/       # Responsive DashboardLayout with sidebar & drawer
-│   │   ├── pages/         # Landing, Login, Signup, Dashboard & all 7 modules + 404
-│   │   ├── services/      # Axios API client & auth interceptors
-│   │   ├── types/         # TypeScript domain interfaces
-│   │   └── utils/         # Multi-page jsPDF document exporters
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── types/
+│   │   └── utils/
 │   ├── .env.example
 │   ├── package.json
 │   └── vite.config.ts
@@ -68,77 +105,79 @@ teachmate-ai/
 
 ---
 
-## Sample Teacher Login Credentials
+## Sample Teacher Login
 
-On first startup, the backend initializes the SQLite database (`teachmate.db`) and seeds a realistic demonstration educator account:
+The backend initializes the SQLite database and creates a demonstration teacher account on first startup.
 
 - **Email:** `demo.teacher@teachmate.ai`
 - **Password:** `Teacher123!`
 
-You can also click **"Auto-fill"** on the Login page or create a brand-new teacher account via `/signup`.
+You can also create a new teacher account using the signup page.
 
 ---
 
 ## Installation & Running Locally
 
-Run the **backend** and **frontend** in two separate terminals.
+Run the backend and frontend in two separate terminals.
 
-### 1. Backend Setup & Run (FastAPI)
+### 1. Backend Setup
 
 ```powershell
-cd teachmate-ai/backend
+cd backend
 
-# Create & activate virtual environment (if not already created)
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 
-# Install dependencies
 pip install -r requirements.txt
 
-# Configure environment variables
 Copy-Item .env.example .env
-# Optional: Open .env and add your GEMINI_API_KEY="" to enable Live Gemini AI
 
-# Start FastAPI server (auto-creates & seeds teachmate.db on startup)
+# Add your GEMINI_API_KEY to backend/.env if you want live Gemini AI.
+
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-- **Backend API:** http://127.0.0.1:8000
-- **Interactive Swagger Docs:** http://127.0.0.1:8000/docs
-- **ReDoc Docs:** http://127.0.0.1:8000/redoc
+Backend API: http://127.0.0.1:8000
 
-### 2. Frontend Setup & Run (React + Vite)
+Swagger Documentation: http://127.0.0.1:8000/docs
+
+### 2. Frontend Setup
+
+Open another terminal:
 
 ```powershell
-cd teachmate-ai/frontend
+cd frontend
 
-# Install Node packages
 npm install
 
-# Configure environment variables
 Copy-Item .env.example .env
 
-# Start Vite development server
 npm run dev
 ```
 
-- **Frontend App:** http://localhost:5173
+Frontend App: http://localhost:5173
 
 ---
 
 ## Running Backend Tests
 
 ```powershell
-cd teachmate-ai/backend
+cd backend
+
 .venv\Scripts\python.exe -m pytest tests/test_api.py -v
 ```
 
 ---
 
-## Migrating to PostgreSQL (Future Production Use)
+## Future Improvements
 
-The SQLAlchemy models and session layer are database-agnostic. To switch from SQLite to PostgreSQL:
-1. Install `psycopg2-binary` in your backend environment.
-2. Update `DATABASE_URL` in `backend/.env` to:
-   `DATABASE_URL="postgresql+psycopg2://user:password@localhost:5432/teachmate_db"`
-3. Restart the FastAPI server; tables will initialize cleanly on the target PostgreSQL database.
+- PostgreSQL database migration.
+- More AI-powered teaching resources.
+- Additional classroom analytics.
+- Improved student progress tracking.
+
+---
+
+## Project Goal
+
+TeachMate AI aims to reduce teachers' preparation time and support inclusive education by making lesson planning, assessment creation, differentiated learning, and student feedback easier and more accessible.
